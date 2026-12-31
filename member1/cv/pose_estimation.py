@@ -7,11 +7,11 @@ import subprocess
 
 import cv2
 
-os.environ.setdefault("MPLCONFIGDIR", str(Path(__file__).resolve().parents[2] / "data/.mplcache"))
+os.environ.setdefault("MPLCONFIGDIR", str(Path(__file__).resolve().parents[3] / "data/.mplcache"))
 import mediapipe as mp
 from mediapipe.tasks.python import vision
 
-DATA = Path(__file__).resolve().parents[2] / "data"
+DATA = Path(__file__).resolve().parents[3] / "data"
 SAMPLES = DATA / "raw/REHAB24-6/samples"
 OUT = DATA / "processed/REHAB24-6/mediapipe"
 MODEL = DATA / "models/pose_landmarker_full.task"

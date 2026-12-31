@@ -1,6 +1,6 @@
 # 第 10 项 · 三维运动特征
 
-在 RehabAI 根目录执行 `.venv/bin/python -m cv.motion_features`。依赖第 09 项两个机位的 CSV、3d_joints.zip 和 mocap_index.csv。输出位于 ../data/processed/REHAB24-6/features/，重跑覆盖同名文件。测试命令为 `.venv/bin/python -m unittest discover -s tests`。
+在 RehabAI 根目录执行 `.venv/bin/python -m member1.cv.motion_features`。依赖第 09 项两个机位的 CSV、3d_joints.zip 和 mocap_index.csv。输出位于 ../data/processed/REHAB24-6/features/，重跑覆盖同名文件。测试命令为 `.venv/bin/python -m unittest discover -s member1/tests`。
 
 | 部位顺序 | 肩 | 肘 | 腕 | 髋 | 膝 | 踝 |
 |---|---|---|---|---|---|---|

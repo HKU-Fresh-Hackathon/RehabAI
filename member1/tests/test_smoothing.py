@@ -1,5 +1,5 @@
 import unittest
-from cv.smoothing import AngleFilter
+from member1.cv.smoothing import AngleFilter
 
 
 class FilterTests(unittest.TestCase):

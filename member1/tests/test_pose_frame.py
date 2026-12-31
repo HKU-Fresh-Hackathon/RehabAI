@@ -1,7 +1,7 @@
 import json
 import unittest
 from pathlib import Path
-from cv.pose_frame import validate
+from member1.cv.pose_frame import validate
 
 def sample(name='pose_example'):
     return json.loads((Path(__file__).resolve().parents[1]/'shared'/f'{name}.json').read_text())

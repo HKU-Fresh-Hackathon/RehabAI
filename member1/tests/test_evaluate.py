@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from cv.evaluate import angle_stats, dist2d, point_stats
+from member1.cv.evaluate import angle_stats, dist2d, point_stats
 
 
 class ScoreTests(unittest.TestCase):

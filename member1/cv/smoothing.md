@@ -1,6 +1,6 @@
 # 第 11 项 · PM_000 离线回放
 
-仓库根目录运行 `.venv/bin/python -m cv.filter_report`，读取第 10 项 PM_000_frames.csv。在 ../data/processed/REHAB24-6/filtered 下写出 angles.csv、metrics.csv、right_shoulder.png。macOS 绘图使用冬青黑体。单元测试运行 `.venv/bin/python -m unittest discover -s tests`。
+仓库根目录运行 `.venv/bin/python -m member1.cv.filter_report`，读取第 10 项 PM_000_frames.csv。在 ../data/processed/REHAB24-6/filtered 下写出 angles.csv、metrics.csv、right_shoulder.png。macOS 绘图使用冬青黑体。单元测试运行 `.venv/bin/python -m unittest discover -s member1/tests`。
 
 每个机位、每个指标独立使用 AngleFilter，30 FPS，逐帧更新，不读取未来帧或参考角度。低可见度点由第 10 项屏蔽。缺失时 valid=0 且 filtered 为空。丢失 1–3 帧保留上一状态（gap），恢复时 resume。连续缺失超过 3 帧清空状态（lost），重新出现从当前值开始（reset）。没有历史时缺失也标 lost。ok 表示正常更新。没有插值或补零。
 

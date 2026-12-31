@@ -1,4 +1,4 @@
-"""Run from repo root with python3 -m cv.make_examples."""
+"""Run from repo root with python3 -m member1.cv.make_examples."""
 import json
 from copy import deepcopy
 from pathlib import Path

@@ -28,12 +28,12 @@
 - 负责人 4 请确认能用原图像素绘制肩线、髋线、同侧肩肘腕、肩髋膝踝。遮挡时跳过缺点和相关连线，显示数据不完整。镜像时保留人体自身左右命名。
 - 待双方确认像素坐标、时间单位和缺失处理后关闭任务 06。实际视频与摄像头接入另行验收。
 
-从仓库根目录运行 `python3 -m unittest discover -s tests` 校验样例。重新生成使用 `python3 -m cv.make_examples`，需要 NumPy 和仓库上一级 data/raw/REHAB24-6 中的两个关节压缩包。
+从仓库根目录运行 `python3 -m unittest discover -s member1/tests` 校验样例。重新生成使用 `python3 -m member1.cv.make_examples`，需要 NumPy 和仓库上一级 data/raw/REHAB24-6 中的两个关节压缩包。
 
 ## 第 12 项 · 实际数据
 
-[读取与绘制说明](DELIVERY.md) 中的示例按解压后的目录编写。在仓库根目录则从 shared.pose_client 导入，数据位于 ../data/processed/REHAB24-6/delivery/。仅旧样例不含 width、height 等扩展字段，回放器使用新导出的 JSONL。
+[读取与绘制说明](DELIVERY.md) 中的示例按解压后的目录编写。在仓库根目录则从 member1.shared.pose_client 导入，数据位于 ../data/processed/REHAB24-6/delivery/。仅旧样例不含 width、height 等扩展字段，回放器使用新导出的 JSONL。
 
-- 重放第 09 项缓存，运行 `.venv/bin/python -m cv.pose_api`。分段来自 mocap_index.csv。
-- 直接推理在仓库根目录使用 `from cv.pose_api import video_frames`，迭代 `video_frames(path)` 获得同一格式字典。需要第 09 项模型，单人 30 FPS。没有动作分段时 repetition_number 为空。
+- 重放第 09 项缓存，运行 `.venv/bin/python -m member1.cv.pose_api`。分段来自 mocap_index.csv。
+- 直接推理在仓库根目录使用 `from member1.cv.pose_api import video_frames`，迭代 `video_frames(path)` 获得同一格式字典。需要第 09 项模型，单人 30 FPS。没有动作分段时 repetition_number 为空。
 - 每帧有 33 个 MediaPipe 关键点时，可为每路创建独立的 `PoseStream(stream_id)`，逐帧调用 `update(points, width, height)`。列为 x_px、y_px、visibility、world_x、world_y、world_z，未检出传 None。每个视频必须重新初始化。

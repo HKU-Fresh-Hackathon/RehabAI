@@ -1,5 +1,5 @@
 import unittest
-from cv.uco_check import check_sequence
+from member1.cv.uco_check import check_sequence
 
 
 class UCOCheck(unittest.TestCase):

@@ -2,8 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 import numpy as np
-from cv.pose_api import PoseStream, export
-from shared.pose_client import frames, repetition, skeleton
+from member1.cv.pose_api import PoseStream, export
+from member1.shared.pose_client import frames, repetition, skeleton
 
 
 class DeliveryTests(unittest.TestCase):

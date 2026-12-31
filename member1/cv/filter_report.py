@@ -1,4 +1,4 @@
-"""Run python -m cv.filter_report after cv.motion_features."""
+"""Run python -m member1.cv.filter_report after cv.motion_features."""
 import csv
 import os
 from pathlib import Path

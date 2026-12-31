@@ -18,5 +18,5 @@
 
 - 原版 [UCO Physical Rehabilitation](https://www.uco.es/investiga/grupos/ava/portfolio/ucophyrehab/) 提供配对视频、二维投影与三维坐标，项目页要求提交姓名、机构及研究目的申请。未发出申请。
 - Aguilar-Ortega 等，[UCOPhyRehab++ 具体版本](https://doi.org/10.5281/zenodo.17935737)，Zenodo，2025，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本项目转换了字段并生成汇总。依据[论文数据说明](https://pmc.ncbi.nlm.nih.gov/articles/PMC13365497/)，RGB 原片需另行申请，不将公开衍生视频视作原片。
-- 从 https://zenodo.org/api/records/17935737 保存 record.json，并下载该记录的 dataset_3d_with_angles.json 和 ucophyrehab2_data.jsonl 至仓库同级 data/raw/UCOPhyRehab++/。仓库根目录执行 `.venv/bin/python -m cv.uco_check`。脚本核对两个文件 MD5，仅用三维文件计算，输出到 data/processed/UCOPhyRehab++/ 的 summary.csv 与 sequences.csv。
+- 从 https://zenodo.org/api/records/17935737 保存 record.json，并下载该记录的 dataset_3d_with_angles.json 和 ucophyrehab2_data.jsonl 至仓库同级 data/raw/UCOPhyRehab++/。仓库根目录执行 `.venv/bin/python -m member1.cv.uco_check`。脚本核对两个文件 MD5，仅用三维文件计算，输出到 data/processed/UCOPhyRehab++/ 的 summary.csv 与 sequences.csv。
 - 后续若取得配对原片，先确认许可、帧率和关节映射，再按第 13 项方法评估。当前分数不可合并进第 13 项。

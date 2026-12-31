@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZipFile
 import numpy as np
 
-root = Path(__file__).resolve().parents[2] / "data"
+root = Path(__file__).resolve().parents[3] / "data"
 raw = root / "raw/REHAB24-6"
 out = root / "processed/REHAB24-6"
 # Arm, ForeArm, Hand correspond to upper arm origin, elbow and wrist.

@@ -24,5 +24,5 @@
 ## 维护方式
 
 - 每次完成任务后更新对应行、验收结果和顶部计数。尚未通过验收时标为“进行中”或“受阻”，写明剩余问题。
-- 从仓库根目录运行 `python3 cv/export_angles.py`。本地原始数据位于 `../data/raw/REHAB24-6/`，输出位于 `../data/processed/REHAB24-6/`。
+- 从仓库根目录运行 `python3 member1/cv/export_angles.py`。本地原始数据位于 `../data/raw/REHAB24-6/`，输出位于 `../data/processed/REHAB24-6/`。
 - 负责人 1 提供运动测量和质量标记，负责人 2 判断动作正确性。参考夹角不能直接作为术后训练目标。

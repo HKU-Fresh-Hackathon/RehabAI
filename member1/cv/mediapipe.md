@@ -4,10 +4,10 @@
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -r cv/requirements-macos-py312.txt
+.venv/bin/python -m pip install -r member1/cv/requirements-macos-py312.txt
 mkdir -p ../data/models
 curl -fL https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task -o ../data/models/pose_landmarker_full.task
-.venv/bin/python cv/pose_estimation.py
+.venv/bin/python member1/cv/pose_estimation.py
 ```
 
 模型为 Pose Landmarker Full float16 v1，运行前核对 SHA-256。使用 VIDEO 模式，每个机位独立跟踪一个人。输入仅限 ../data/raw/REHAB24-6/samples 中 PM_000 两个原始 MP4。重跑会覆盖同名输出。

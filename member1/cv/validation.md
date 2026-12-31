@@ -3,10 +3,10 @@
 在 RehabAI 根目录按第 09 项安装环境和模型。在 ../data/raw/REHAB24-6/ 准备 Segmentation.csv、videos.zip、2d_joints.zip 和 3d_joints.zip。
 
 ```sh
-.venv/bin/python -m cv.validation_samples
-.venv/bin/python -m cv.evaluate
-.venv/bin/python -m cv.validation_report
-.venv/bin/python -m unittest discover -s tests
+.venv/bin/python -m member1.cv.validation_samples
+.venv/bin/python -m member1.cv.evaluate
+.venv/bin/python -m member1.cv.validation_report
+.venv/bin/python -m unittest discover -s member1/tests
 ```
 
 输出目录为 ../data/processed/REHAB24-6/validation/。第一步只运行模型，按片段保存缓存，意外中断可重跑。若更换模型、输入、滤波器或阈值，请将旧 predictions 目录移到其他位置后再重跑，避免混用。第二步只读预测与官方参考，第三步生成独立 HTML 和可分享的 ZIP（不含视频、模型或逐帧缓存）。

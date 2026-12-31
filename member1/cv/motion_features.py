@@ -1,4 +1,4 @@
-"""Run from RehabAI: python -m cv.motion_features"""
+"""Run from RehabAI: python -m member1.cv.motion_features"""
 import csv
 from itertools import groupby
 from zipfile import ZipFile

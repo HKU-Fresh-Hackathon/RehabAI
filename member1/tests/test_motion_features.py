@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from cv.motion_features import measure, map_pose, METRICS, MP, JOINTS
+from member1.cv.motion_features import measure, map_pose, METRICS, MP, JOINTS
 
 
 class MotionTests(unittest.TestCase):
