@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "source": "simulated_occlusion",
+  "stream_id": "PM_000-c17",
+  "frame_id": 180,
+  "timestamp": 5.966667,
+  "angle_space": "world_3d",
+  "landmarks": {
+    "left_shoulder": {
+      "x": 818.582,
+      "y": 348.572,
+      "visibility": null
+    },
+    "left_elbow": {
+      "x": 864.891,
+      "y": 459.243,
+      "visibility": null
+    },
+    "left_wrist": {
+      "x": 881.841,
+      "y": 588.836,
+      "visibility": null
+    },
+    "left_hip": {
+      "x": 798.094,
+      "y": 555.317,
+      "visibility": null
+    },
+    "left_knee": {
+      "x": 826.565,
+      "y": 761.846,
+      "visibility": null
+    },
+    "left_ankle": {
+      "x": 835.639,
+      "y": 958.104,
+      "visibility": null
+    },
+    "right_shoulder": {
+      "x": 655.805,
+      "y": 355.365,
+      "visibility": null
+    },
+    "right_elbow": {
+      "x": 621.177,
+      "y": 471.765,
+      "visibility": null
+    },
+    "right_wrist": null,
+    "right_hip": {
+      "x": 706.878,
+      "y": 557.782,
+      "visibility": null
+    },
+    "right_knee": {
+      "x": 683.095,
+      "y": 768.57,
+      "visibility": null
+    },
+    "right_ankle": {
+      "x": 667.77,
+      "y": 969.26,
+      "visibility": null
+    }
+  },
+  "angles": {
+    "left_knee": 171.796,
+    "right_knee": 173.141,
+    "left_hip": 159.547,
+    "right_hip": 156.271,
+    "left_shoulder": 27.259,
+    "right_shoulder": 29.371,
+    "left_elbow": 163.371,
+    "right_elbow": null
+  },
+  "valid": false,
+  "confidence": null
+}

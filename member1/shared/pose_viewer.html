@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh"><meta charset="utf-8">
+<title>RehabAI · 姿态回放</title>
+<style>body{font:16px system-ui;background:#101c2b;color:#e1efff;margin:3vh auto;width:min(94vw,960px)}canvas{background:#182c40;display:block;width:100%;margin:18px 0;border-radius:10px}input[type=range]{width:75%}button{padding:.5em 1em;margin-right:1em}p{color:#9de7cc}</style>
+<h2>RehabAI · 骨架回放</h2>选择本地 JSONL 文件　<input id="file" type="file" accept=".jsonl">
+<p id="info">橙色为人体右侧，蓝色为左侧。缺失关节不绘制。</p>
+<canvas id="view" width="960" height="540"></canvas>
+<button id="play">播放</button><input type="range" id="bar" value="0" min="0" max="0">
+<script>
+const el=id=>document.getElementById(id),canvas=el('view'),ctx=canvas.getContext('2d'),bar=el('bar');
+let data=[],timer;
+function drawPose(p){
+ const w=canvas.width,h=canvas.height,s=Math.min(w/p.width,h/p.height);
+ ctx.clearRect(0,0,w,h);
+ const xy=k=>{const v=p.landmarks[k]; return v&&[(w-p.width*s)/2+v.x*s,(h-p.height*s)/2+v.y*s]};
+ function chain(keys,color){
+   ctx.strokeStyle=ctx.fillStyle=color;ctx.lineWidth=3;
+   let last=null;
+   for(const k of keys){
+     const pt=xy(k);
+     if(pt&&last){ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...pt);ctx.stroke()}
+     if(pt){ctx.beginPath();ctx.arc(...pt,4,0,7);ctx.fill()}
+     last=pt;
+   }
+ }
+ for(const k of ['hip','shoulder'])chain(['left_'+k,'right_'+k],'#88eac1');
+ for(const side of ['left','right']){
+   for(const parts of ['shoulder elbow wrist','shoulder hip knee ankle'])
+     chain(parts.split(' ').map(k=>side+'_'+k),side==='left'?'#50d6ff':'#ffa853');
+ }
+}
+function show(){
+ const p=data[+bar.value];if(!p)return;
+ drawPose(p);
+ el('info').textContent=p.stream_id+'　帧 '+p.frame_id+'　'+p.timestamp.toFixed(2)+' s　右肩 '+(p.angles.right_shoulder?.toFixed(1)??'—')+'°　'+(p.valid?'完整':'部分或全部缺失');
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='播放'}
+el('file').onchange=async e=>{
+ stop();if(!e.target.files.length)return;
+ try{
+   data=(await e.target.files[0].text()).trim().split(/\r?\n/).map(line=>JSON.parse(line));
+   if(!data.every(p=>p.version==='1.0'&&p.width&&p.height&&p.angles&&p.landmarks))throw Error();
+   bar.max=data.length-1;bar.value=0;show();
+ }catch{data=[];ctx.clearRect(0,0,960,540);el('info').textContent='请使用第 12 项导出的 JSONL 文件'}
+};
+bar.oninput=show;
+el('play').onclick=()=>{
+ if(timer)return stop();if(!data.length)return;
+ if(bar.value===bar.max)bar.value=0;
+ el('play').textContent='暂停';
+ timer=setInterval(()=>{if(bar.value===bar.max)return stop();bar.value=+bar.value+1;show()},1000/30);
+};
+</script></html>
